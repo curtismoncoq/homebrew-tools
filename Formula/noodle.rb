@@ -1,0 +1,60 @@
+class Noodle < Formula
+  include Language::Python::Virtualenv
+
+  desc "Grab, preview, edit and save the fonts a website loads"
+  homepage "https://github.com/curtismoncoq/noodle"
+  url "https://files.pythonhosted.org/packages/0d/27/2c141d2463f59b21b353c6fca827fca3b09bedfda81556bc25a7a9bcad58/noodle_fonts-0.2.0.tar.gz"
+  sha256 "2a0edb6d500daa1a284aaa200e2b186b5939b1fe4e556aeb5ee10cc1bf2e2cc3"
+  license all_of: ["MIT", "OFL-1.1", "Apache-2.0"]
+
+  depends_on "node"
+  depends_on "python@3.14"
+
+  resource "brotli" do
+    url "https://files.pythonhosted.org/packages/cf/81/1546c983678a9b4e77cb4718eaedd1b2caf24a6cdbf1eb8775938d22aff7/brotli-1.2.1.tar.gz"
+    sha256 "02b2f7b5a83485efe448a44ddf7983def05c3bb1dcf917d4f7154070260e13de"
+  end
+
+  resource "fonttools" do
+    url "https://files.pythonhosted.org/packages/06/7a/83dd380d74b56a57c3eafce90265035d8727469d05ca4d2942d14367a6c7/fonttools-4.69.1.tar.gz"
+    sha256 "d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe"
+  end
+
+  resource "greenlet" do
+    url "https://files.pythonhosted.org/packages/3e/6e/0091f175ccd02b02bc8811bbcbcc6ac2e980be116e3b2f7a736ca322bf84/greenlet-3.5.6.tar.gz"
+    sha256 "8e67c43bdfc88d5fee6db0d3e40175b362fc95fb85f0412d233b9b203c53a575"
+  end
+
+  resource "playwright" do
+    url "https://files.pythonhosted.org/packages/0f/a8/a59cea22dfb51f0d57fe3c346a01838787bf1ea4be2e7c7aa469e4cc5478/playwright-1.66.1.tar.gz"
+    sha256 "c9a5b33627171be1ad3c917b3712d6fa6d0a8bc18b43159c362da115ee79c231"
+  end
+
+  resource "zopfli" do
+    url "https://files.pythonhosted.org/packages/74/21/3b6af43a663b22b00e738bb0642931a2579e15da6852613d56c6aa535d28/zopfli-0.4.3.tar.gz"
+    sha256 "d3a50f91a13cea9bafe025de8fd87a005eb26de02a4f0c193127ddbf23ac8ebe"
+  end
+
+  def install
+    venv = virtualenv_install_with_resources
+
+    # Playwright's sdist has no bundled Node, so use Homebrew's
+    bundled_node = venv.site_packages/"playwright/driver/node"
+    ln_sf (formula_opt_bin("node")/"node").relative_path_from(bundled_node.dirname), bundled_node
+  end
+
+  def caveats
+    <<~EOS
+      noodle drives an installed Chromium browser: Chrome, Edge, Brave, Chromium,
+      Vivaldi or Arc. Without one, the first run offers to download Chromium.
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/noodle --version")
+    # Runs Playwright's driver through Homebrew's Node
+    assert_match resource("playwright").version.to_s,
+                 shell_output("#{libexec}/bin/python -m playwright --version")
+    assert_match "not a web address", shell_output("#{bin}/noodle ftp://example.com 2>&1", 2)
+  end
+end
