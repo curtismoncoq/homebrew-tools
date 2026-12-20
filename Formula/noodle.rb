@@ -7,6 +7,12 @@ class Noodle < Formula
   sha256 "2a0edb6d500daa1a284aaa200e2b186b5939b1fe4e556aeb5ee10cc1bf2e2cc3"
   license all_of: ["MIT", "OFL-1.1", "Apache-2.0"]
 
+  bottle do
+    root_url "https://github.com/curtismoncoq/homebrew-tools/releases/download/noodle-0.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "fe0b37f0ce7a7ead7ab1de59720240acb3e5579bbd5696852194038a984026c5"
+    sha256 cellar: :any,                 x86_64_linux: "bdc6eafad54b824e71a8f102d72f7d5495c847900bf1fc251225e9091d997f92"
+  end
+
   depends_on "node"
   depends_on "python@3.14"
 
