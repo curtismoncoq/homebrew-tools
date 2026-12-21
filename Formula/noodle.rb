@@ -8,9 +8,9 @@ class Noodle < Formula
   license all_of: ["MIT", "OFL-1.1", "Apache-2.0"]
 
   bottle do
-    root_url "https://github.com/curtismoncoq/homebrew-tools/releases/download/noodle-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "fe0b37f0ce7a7ead7ab1de59720240acb3e5579bbd5696852194038a984026c5"
-    sha256 cellar: :any,                 x86_64_linux: "bdc6eafad54b824e71a8f102d72f7d5495c847900bf1fc251225e9091d997f92"
+    root_url "https://github.com/curtismoncoq/homebrew-tools/releases/download/noodle-0.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "cfd7bad9d4243f6565eed15089c8998011953b12182a1a2115712b010ad0c49d"
+    sha256 cellar: :any,                 x86_64_linux: "2ee007313fea2156a00b99e34c69301dd1aa3abbac7cd4bfcb75b079942cd3c6"
   end
 
   depends_on "node"
