@@ -3,8 +3,8 @@ class Noodle < Formula
 
   desc "Grab, preview, edit and save the fonts a website loads"
   homepage "https://github.com/curtismoncoq/noodle"
-  url "https://files.pythonhosted.org/packages/0d/27/2c141d2463f59b21b353c6fca827fca3b09bedfda81556bc25a7a9bcad58/noodle_fonts-0.2.0.tar.gz"
-  sha256 "2a0edb6d500daa1a284aaa200e2b186b5939b1fe4e556aeb5ee10cc1bf2e2cc3"
+  url "https://files.pythonhosted.org/packages/65/04/6044be63892a9d4e29d152f0d4f4a3da08b7f29d09317434b603d651957c/noodle_fonts-0.3.0.tar.gz"
+  sha256 "ac4ee3363b80e41af4ca377ee33e9b4e33f2dbfe2e13eb23d8f738d1d7dd8d83"
   license all_of: ["MIT", "OFL-1.1", "Apache-2.0"]
 
   bottle do
