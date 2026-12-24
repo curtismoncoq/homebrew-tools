@@ -52,7 +52,7 @@ class Noodle < Formula
   def caveats
     <<~EOS
       noodle drives an installed Chromium browser: Chrome, Edge, Brave, Chromium,
-      Vivaldi or Arc. Without one, the first run offers to download Chromium.
+      Vivaldi, Ardia or Dia. Without one, the first run offers to download Chromium.
     EOS
   end
 
