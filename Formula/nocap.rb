@@ -5,6 +5,12 @@ class Nocap < Formula
   sha256 "09ccd72270ed1600bb0d3f69baf6079852d2658752a5fb028ef5d8991e2b39b7"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/curtismoncoq/homebrew-tools/releases/download/nocap-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "4ffbb4d1ae32926582ed3985a8b6cbc9de0c04d1a56ce722f966608003a2fc0f"
+    sha256 cellar: :any,                 x86_64_linux: "df7c8f3d090ef78eb110ed86216abfcfccc6da8ee1f37bcdeb0ead03ff74f946"
+  end
+
   depends_on "rust" => :build
   depends_on "deno"
   depends_on "ffmpeg"
